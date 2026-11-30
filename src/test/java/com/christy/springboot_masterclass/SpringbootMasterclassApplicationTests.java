@@ -596,9 +596,9 @@ class SpringbootMasterclassApplicationTests {
         int studentId = student.id; // Capture her generated ID so we can identify her in the PUT request
 
         StudentUpdateDTO updatedStudent = new StudentUpdateDTO();
-        updatedStudent.name = "Grace Wanjiku";
-        updatedStudent.course = "Spring Boot";
-        updatedStudent.level = "Intermediate";
+        updatedStudent.setName("Grace Wanjiku");
+        updatedStudent.setCourse("Spring Boot");
+        updatedStudent.setLevel("Intermediate");
 
         ObjectMapper objectMapper = new ObjectMapper(); // Converts our StudentUpdateDTO object into JSON
         String updatedStudentJson = objectMapper.writeValueAsString(updatedStudent); // Produces the JSON request body that MockMvc will send to the API
@@ -623,9 +623,9 @@ class SpringbootMasterclassApplicationTests {
     void updateNonExistentStudentShouldReturn404() throws Exception {
 
         StudentUpdateDTO updatedStudent = new StudentUpdateDTO();
-        updatedStudent.name = "Grace Wanjiku";
-        updatedStudent.course = "Spring Boot";
-        updatedStudent.level = "Intermediate";
+        updatedStudent.setName("Grace Wanjiku");
+        updatedStudent.setCourse("Spring Boot");
+        updatedStudent.setLevel("Intermediate");
 
         ObjectMapper objectMapper = new ObjectMapper();
         String updatedStudentJson = objectMapper.writeValueAsString(updatedStudent);
@@ -653,8 +653,8 @@ class SpringbootMasterclassApplicationTests {
         int studentId = student.id;
 
         StudentPatchDTO patchData = new StudentPatchDTO();
-        patchData.name = "Grace Wanjiku";
-        patchData.level = "Intermediate";
+        patchData.setName("Grace Wanjiku");
+        patchData.setLevel("Intermediate");
 
         ObjectMapper objectMapper = new ObjectMapper();
         String patchJson = objectMapper.writeValueAsString(patchData);
@@ -687,7 +687,7 @@ class SpringbootMasterclassApplicationTests {
         int studentId = student.id;
 
         StudentPatchDTO patchData = new StudentPatchDTO();
-        patchData.name = " ";
+        patchData.setName(" ");
 
         ObjectMapper objectMapper = new ObjectMapper();
         String patchJson = objectMapper.writeValueAsString(patchData);
@@ -716,7 +716,7 @@ class SpringbootMasterclassApplicationTests {
         int studentId = student.id;
 
         StudentPatchDTO patchData = new StudentPatchDTO();
-        patchData.course = " ";
+        patchData.setCourse(" ");
 
         ObjectMapper objectMapper = new ObjectMapper();
         String patchJson = objectMapper.writeValueAsString(patchData);
@@ -744,7 +744,7 @@ class SpringbootMasterclassApplicationTests {
         int studentId = student.id;
 
         StudentPatchDTO patchData = new StudentPatchDTO();
-        patchData.level = " ";
+        patchData.setLevel(" ");
 
         ObjectMapper objectMapper = new ObjectMapper();
         String patchJson = objectMapper.writeValueAsString(patchData);
@@ -764,8 +764,8 @@ class SpringbootMasterclassApplicationTests {
     void patchNonExistentStudentShouldReturn404() throws Exception {
 
         StudentPatchDTO patchData = new StudentPatchDTO();
-        patchData.name = "Grace Wanjiku";
-        patchData.level = "Intermediate";
+        patchData.setName("Grace Wanjiku");
+        patchData.setLevel("Intermediate");
 
         ObjectMapper objectMapper = new ObjectMapper();
         String patchJson = objectMapper.writeValueAsString(patchData);

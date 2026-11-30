@@ -88,8 +88,8 @@ public class StudentService {
         Student student = getStudentById(id);
 
         StudentSummaryDTO dto = new StudentSummaryDTO(); // Creates a new DTO object
-        dto.name = student.name; // Copies the student's name into the DTO
-        dto.course = student.course; // Copies the student's course into the DTO
+        dto.setName(student.name); // Copies the student's name into the DTO
+        dto.setCourse(student.course); // Copies the student's course into the DTO
 
         return dto;
     }
@@ -98,9 +98,9 @@ public class StudentService {
 
         Student student = getStudentById(id);
 
-        student.name = request.name; // Update name, course, level
-        student.course = request.course;
-        student.level = request.level;
+        student.name = request.getName(); // Update name, course, level
+        student.course = request.getCourse();
+        student.level = request.getLevel();
 
         studentRepository.save(student);
     }
@@ -110,29 +110,29 @@ public class StudentService {
         Student student = getStudentById(id);
 
         // Reject supplied fields that are blank and Update only fields included in the request
-        if (patchData.course != null && patchData.course.isBlank()) {
+        if (patchData.getCourse() != null && patchData.getCourse().isBlank()) {
             throw new IllegalArgumentException("Course cannot be blank!");
         }
 
-        if (patchData.name != null && patchData.name.isBlank()) {
+        if (patchData.getName() != null && patchData.getName().isBlank()) {
             throw new IllegalArgumentException("Name cannot be blank!");
         }
 
-        if (patchData.level != null && patchData.level.isBlank()) {
+        if (patchData.getLevel() != null && patchData.getLevel().isBlank()) {
             throw new IllegalArgumentException("Level cannot be blank!");
         }
 
         // Update only fields included in the request
-        if (patchData.course != null) {
-            student.course = patchData.course;
+        if (patchData.getCourse() != null) {
+            student.course = patchData.getCourse();
         }
 
-        if (patchData.name != null) {
-            student.name = patchData.name;
+        if (patchData.getName() != null) {
+            student.name = patchData.getName();
         }
 
-        if (patchData.level != null) {
-            student.level = patchData.level;
+        if (patchData.getLevel() != null) {
+            student.level = patchData.getLevel();
         }
 
         studentRepository.save(student);
